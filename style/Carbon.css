@@ -1806,6 +1806,29 @@ plain override of the desktop rules above, scoped to one media query. */
 		border-radius: 8px;
 	}
 
+	/* Main menu: the desktop tabs are floated with a minimum width and a
+	   right-hand divider, which wraps into a ragged grid on a phone. Lay
+	   them out as even rows that fill the width instead, with a divider
+	   on every side; the negative margin tucks the outer dividers under
+	   the menu's own rounded edge. Colours still come from the rules
+	   above, so recoloured styles need no change here. */
+	#brdmenu ul {
+		display: flex;
+		flex-wrap: wrap;
+		margin: 0 -1px -1px 0;
+	}
+	#brdmenu li {
+		float: none;
+		flex: 1 1 auto;
+	}
+	#brdmenu a:link, #brdmenu a:visited {
+		min-width: 0;
+		padding: 11px 10px;
+		text-align: center;
+		border-style: solid;
+		border-width: 0 1px 1px 0;
+	}
+
 	/* Header area: welcome/status lines stack instead of floating apart */
 	#brdwelcome .conl, #brdwelcome .conr,
 	#brdstats .conl, #brdstats .conr {
