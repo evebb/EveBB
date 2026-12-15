@@ -95,6 +95,7 @@ $lang_common = array(
 
 // Stuff for the navigator (top of every page)
 'Index'								=>	'Index',
+'Menu'								=>	'Menu',
 'User list'							=>	'User list',
 'Rules'								=>	'Rules',
 'Search'							=>	'Search',

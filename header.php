@@ -364,7 +364,20 @@ if ($pun_user['g_read_board'] == '1' && $pun_config['o_additional_navlinks'] != 
 	}
 }
 
-$tpl_temp = '<div id="brdmenu" class="inbox">'."\n\t\t\t".'<ul>'."\n\t\t\t\t".implode("\n\t\t\t\t", $links)."\n\t\t\t".'</ul>'."\n\t\t".'</div>';
+// The menu toggle starts hidden, so it never shows in a style that doesn't
+// know about it, and the script below only arms it once it can work: with
+// no JavaScript the menu simply stays open. A style shows the toggle and
+// collapses the list on small screens via #brdmenu.has-toggle (see Carbon).
+$menu_label = isset($lang_common['Menu']) ? $lang_common['Menu'] : 'Menu';
+$tpl_temp = '<div id="brdmenu" class="inbox">'."\n\t\t\t".
+	'<button type="button" id="brdmenutoggle" aria-controls="brdmenulist" aria-expanded="false" hidden="hidden"><span class="menuicon" aria-hidden="true"></span>'.pun_htmlspecialchars($menu_label).'</button>'."\n\t\t\t".
+	'<ul id="brdmenulist">'."\n\t\t\t\t".implode("\n\t\t\t\t", $links)."\n\t\t\t".'</ul>'."\n\t\t\t".
+	'<script>(function(){var m=document.getElementById("brdmenu"),b=document.getElementById("brdmenutoggle");if(!m||!b||!m.classList)return;'.
+	'function set(o){m.classList.toggle("menu-open",o);b.setAttribute("aria-expanded",o?"true":"false");}'.
+	'm.classList.add("has-toggle");b.addEventListener("click",function(e){e.stopPropagation();set(!m.classList.contains("menu-open"));});'.
+	'document.addEventListener("click",function(e){if(!m.contains(e.target))set(false);});'.
+	'document.addEventListener("keydown",function(e){if(e.key==="Escape"&&m.classList.contains("menu-open")){set(false);b.focus();}});})();</script>'."\n\t\t".
+	'</div>';
 $tpl_main = str_replace('<pun_navlinks>', $tpl_temp, $tpl_main);
 // END SUBST - <pun_navlinks>
 

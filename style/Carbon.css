@@ -1806,13 +1806,93 @@ plain override of the desktop rules above, scoped to one media query. */
 		border-radius: 8px;
 	}
 
-	/* Main menu: the desktop tabs are floated with a minimum width and a
-	   right-hand divider, which wraps into a ragged grid on a phone. Lay
+	/* Main menu, pop-out version: header.php adds a hidden "Menu" button
+	   and a script that marks the menu .has-toggle once it can work. Here
+	   the button shows as a compact bar and the links pop out beneath it
+	   as a list when tapped (tap outside or press Escape to close). */
+	#brdmenu.has-toggle, #brdheader .box {
+		position: relative;
+		overflow: visible;
+	}
+	#brdmenu.has-toggle #brdmenutoggle {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		width: 100%;
+		margin: 0;
+		padding: 10px 14px;
+		border: 0;
+		border-radius: 8px;
+		background: #3d4145;
+		color: #e7e8ea;
+		font: inherit;
+		font-weight: bold;
+		text-align: left;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+	#brdmenu.has-toggle #brdmenutoggle:hover,
+	#brdmenu.has-toggle #brdmenutoggle:focus-visible,
+	#brdmenu.menu-open #brdmenutoggle {
+		background: #ff7a00;
+		color: #ffffff;
+	}
+	#brdmenu .menuicon {
+		position: relative;
+		display: inline-block;
+		width: 18px;
+		height: 2px;
+		margin: 6px 0;
+		background: currentColor;
+		box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor;
+	}
+	#brdmenu.has-toggle:not(.menu-open) #brdmenulist {
+		display: none;
+	}
+	#brdmenu.has-toggle #brdmenulist {
+		position: absolute;
+		top: 100%;
+		left: 0;
+		z-index: 150;
+		display: block;
+		min-width: 220px;
+		max-width: 100%;
+		margin: 6px 0 0 0;
+		background: #3d4145;
+		border-radius: 8px;
+		overflow: hidden;
+		box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+	}
+	#brdmenu.has-toggle #brdmenulist li {
+		float: none;
+	}
+	#brdmenu.has-toggle #brdmenulist a:link, #brdmenu.has-toggle #brdmenulist a:visited {
+		min-width: 0;
+		padding: 12px 18px;
+		text-align: left;
+		border-style: solid;
+		border-width: 0 0 1px 0;
+		border-color: #55595e;
+	}
+	#brdmenu.has-toggle #brdmenulist li:last-child a {
+		border-bottom-width: 0;
+	}
+	#brdmenu.has-toggle #brdmenulist .isactive a:link,
+	#brdmenu.has-toggle #brdmenulist .isactive a:visited {
+		box-shadow: inset 4px 0 0 #ff7a00;
+	}
+	#brdmenu.has-toggle #brdmenulist a:hover,
+	#brdmenu.has-toggle #brdmenulist a:focus {
+		background: #ff7a00;
+		color: #ffffff;
+	}
+
+	/* Without JavaScript the toggle never arms, so the links stay on show:
+	   the desktop tabs would wrap into a ragged grid on a phone, so lay
 	   them out as even rows that fill the width instead, with a divider
 	   on every side; the negative margin tucks the outer dividers under
-	   the menu's own rounded edge. Colours still come from the rules
-	   above, so recoloured styles need no change here. */
-	#brdmenu ul {
+	   the menu's own rounded edge. */
+	#brdmenu:not(.has-toggle) ul {
 		display: flex;
 		flex-wrap: wrap;
 		margin: 0 -1px -1px 0;
